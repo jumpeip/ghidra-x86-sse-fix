@@ -17,16 +17,27 @@ Corrected: `LDDQU`, `MOVNTDQA`, `PABSB/W/D`, `SQRTPS/PD`, `RCPPS`, `RSQRTPS`, `R
 
 ## Use
 
-Needs Python 3. Download `patch_sse.py` from [Releases](https://github.com/jumpeip/ghidra-x86-sse-fix/releases), close Ghidra, then:
+Download `FixX86SseInputs.java` from [Releases](https://github.com/jumpeip/ghidra-x86-sse-fix/releases) into a script folder of
+Ghidra (by default `ghidra_scripts` in your home folder). Open any program, then run it from the Script Manager, category
+Processor:
+
+- **Preview** lists what would change
+- **Apply** changes it
+- **Restore** puts the original files back
+
+Restart Ghidra after Apply or Restore.
+
+This changes your Ghidra installation, not the open program: `ia.sinc`, `x86.sla` and `x86-64.sla` in
+`Ghidra/Processors/x86/data/languages`. Ghidra needs write access to that folder. The originals are kept there as `*.orig`.
+If the corrected definitions do not compile, nothing is changed.
+
+`patch_sse.py` does the same from the command line (Python 3, with Ghidra closed):
 
 ```
 python patch_sse.py <ghidra folder>              lists what would change
 python patch_sse.py <ghidra folder> --apply      changes it
 python patch_sse.py <ghidra folder> --restore    puts the original files back
 ```
-
-This changes your Ghidra installation: `ia.sinc`, `x86.sla` and `x86-64.sla` in `Ghidra/Processors/x86/data/languages`.
-The originals are kept next to them as `*.orig`. If the definitions do not compile, they are put back.
 
 Programs that are already analyzed do not need a new analysis. Variables you renamed or retyped keep their name and type.
 A new Ghidra version needs the patch again.
